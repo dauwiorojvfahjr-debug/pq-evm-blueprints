@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EL-B2: EIP-8483 PQ registration predeploys extend SYSTEM_CONTRACTS exactly",
+  "claim": "Against EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c, appending EIP-8483 PQ validator (type 0x05) and builder (type 0x06) registration contracts since Hegota to SYSTEM_CONTRACTS gives exact backward compatibility before Hegota, active request types exactly [1,2,3,4,5,6] strictly increasing from Hegota on, and provisional EIP-7997 addresses disjoint from protocol verifiers 0x81a1..0x81a3 and precompiles 0x01..0x11,0x100.",
+  "novelty": "IV-H Shape B EL-B2 corrected statement. Pinned SYSTEM_CONTRACTS request types are [1,2,3,4] (deposit 0 has no contract; beacon/history are start calls), so Hegota types are [1,2,3,4,5,6], not enrolled [0,1,2,5,6]. PR #982 closed unmerged, stub-only, self-reported incomplete; no open PR on goal at 2026-12-16 sweep. This anchors in pinned EthLib.Execution.SystemContracts.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints PR #982 (closed unmerged)",
+      "relationship": "Earlier EL-B2 attempt against a text transcription stub only, self-reported incomplete with no full EthLib verification; this submission anchors in the pinned EthLib.Execution.SystemContracts table and proves the corrected request-type list."
+    }
+  ],
+  "research_direction": "IV-H EL-B2 EIP-8483 predeploys",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/tree/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c",
+        "title": "EthLib pinned pq branch (SYSTEM_CONTRACTS and frame transaction types)",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned definitions formalized here: SYSTEM_CONTRACTS, SystemContract, Fork ordering and protocol verifier addresses from EthLib.Execution.SystemContracts and EthLib.Execution.FrameTransactions.Types.",
+        "priority_evidence": "Track Policy v7 pins EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c; the proof imports exactly those pinned modules."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/main/AGENTS.md",
+        "title": "pq-evm-blueprints contributor guide, IV-H EL-B2 target",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Enrolled IV-H Shape B EL-B2 goal specifying EIP-8483 PQ validator and builder registration predeploys since Hegota; this submission formalizes that goal with the corrected request-type list.",
+        "priority_evidence": "Guide lists EL-B2 EthLib5689_Eip8483Predeploys; six-track sweep on 2026-12-16 found no open PR on this goal and only closed stub PR #982 before it."
+      }
+    ],
+    "discovery_basis": "Six-track open-PR sweep on 2026-12-16 found EL-B2 the only zero-open-PR enrolled-adjacent goal; prior-art check covered open and closed PRs mentioning EL-B2/EIP-8483 predeploys in pq-evm-blueprints. Search limits: GitHub search API title/body matching on that date; later competing PRs would not be seen."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/el-b2-eip8483-pq-registration-predeploys.json",
+    "reproduce": "Lean 4.36.0 transcription check: lean TranscriptionCheck.lean; axioms propext, Classical.choice, Quot.sound. Bundle imports EthLib.Execution.SystemContracts and EthLib.Execution.FrameTransactions.Types."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xef76f16eb778b9f30b2e8dc877dbca124ecc0668",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formal proof by contributor dauwiorojvfahjr-debug; contributor wallet 0xef76f16eb778b9f30b2e8dc877dbca124ecc0668."
+  },
+  "limitations": "Shape B self-definitions; provisional EIP-7997 addresses and Hegota scheduling are track assumptions. Corrected types list may be judged deviation from enrolled text. Local verification is core-Lean transcription; hosted checker is first pinned-import run."
+}
